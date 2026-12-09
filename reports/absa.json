@@ -1,0 +1,340 @@
+{
+  "semeval16": {
+    "detection": {
+      "keyword": {
+        "precision": 0.6296900489396411,
+        "recall": 0.5195154777927322,
+        "f1": 0.5693215339233038,
+        "f1_ci": [
+          0.5377717717717717,
+          0.6033183604626086
+        ]
+      },
+      "linear": {
+        "precision": 0.6737120211360634,
+        "recall": 0.6864064602960969,
+        "f1": 0.68,
+        "f1_ci": [
+          0.651905816924016,
+          0.7064297332885804
+        ]
+      }
+    },
+    "detection_entity_level": {
+      "keyword": {
+        "precision": 0.7177814029363785,
+        "recall": 0.6285714285714286,
+        "f1": 0.6702208682406703,
+        "f1_ci": [
+          0.640250289411542,
+          0.6995449349129337
+        ]
+      },
+      "linear": {
+        "precision": 0.7677793904208998,
+        "recall": 0.7557142857142857,
+        "f1": 0.7616990640748741,
+        "f1_ci": [
+          0.7344721691168393,
+          0.7864553565533958
+        ]
+      }
+    },
+    "polarity": {
+      "n_pairs": 743,
+      "n_mixed_pairs": 81,
+      "majority": {
+        "accuracy": [
+          0.6890982503364738,
+          0.6554508748317631,
+          0.7214333781965007
+        ],
+        "macro_f1": 0.27197875166002655,
+        "accuracy_mixed": 0.4074074074074074,
+        "accuracy_single": 0.7235649546827795,
+        "accuracy_tuples": 0.7159487776484285
+      },
+      "vader_sentence": {
+        "accuracy": [
+          0.6514131897711979,
+          0.6177321668909825,
+          0.6837146702557201
+        ],
+        "macro_f1": 0.47981440420464816,
+        "accuracy_mixed": 0.41975308641975306,
+        "accuracy_single": 0.6797583081570997,
+        "accuracy_tuples": 0.6740395809080326
+      },
+      "vader_clause": {
+        "accuracy": [
+          0.6608344549125168,
+          0.6271870794078062,
+          0.693135935397039
+        ],
+        "macro_f1": 0.4985776338618379,
+        "accuracy_mixed": 0.48148148148148145,
+        "accuracy_single": 0.6827794561933535,
+        "accuracy_tuples": 0.6845168800931315
+      },
+      "sentence_lr": {
+        "accuracy": [
+          0.7765814266487214,
+          0.7456258411843876,
+          0.8075370121130552
+        ],
+        "macro_f1": 0.590475392274731,
+        "accuracy_mixed": 0.4444444444444444,
+        "accuracy_single": 0.8172205438066465,
+        "accuracy_tuples": 0.7834691501746216
+      },
+      "clause_lr": {
+        "accuracy": [
+          0.82907133243607,
+          0.7994279946164199,
+          0.8559892328398385
+        ],
+        "macro_f1": 0.6742759590871117,
+        "accuracy_mixed": 0.6172839506172839,
+        "accuracy_single": 0.8549848942598187,
+        "accuracy_tuples": 0.8440046565774156
+      }
+    },
+    "end_to_end": {
+      "linear+clause_lr": {
+        "precision": 0.560105680317041,
+        "recall": 0.5706594885598923,
+        "f1": 0.5653333333333334
+      },
+      "linear+sentence_lr": {
+        "precision": 0.5297225891677675,
+        "recall": 0.5397039030955586,
+        "f1": 0.5346666666666667
+      }
+    },
+    "examples_fixed": [
+      {
+        "text": "Nice ambience, but highly overrated place.",
+        "category": "RESTAURANT#GENERAL",
+        "gold": "negative",
+        "sentence_lr": "positive",
+        "focus": "highly overrated place."
+      },
+      {
+        "text": "I liked the atmosphere very much but the food was not worth the price.",
+        "category": "AMBIENCE#GENERAL",
+        "gold": "positive",
+        "sentence_lr": "neutral",
+        "focus": "I liked the atmosphere very much"
+      },
+      {
+        "text": "I liked the atmosphere very much but the food was not worth the price.",
+        "category": "FOOD#QUALITY",
+        "gold": "negative",
+        "sentence_lr": "neutral",
+        "focus": "the food was not worth the price."
+      },
+      {
+        "text": "I liked the atmosphere very much but the food was not worth the price.",
+        "category": "FOOD#PRICES",
+        "gold": "negative",
+        "sentence_lr": "neutral",
+        "focus": "the food was not worth the price."
+      },
+      {
+        "text": "the food was great, the margaritas too but the waitress was too busy being nice to her other larger party than to take better care of my friend and me.",
+        "category": "FOOD#QUALITY",
+        "gold": "positive",
+        "sentence_lr": "negative",
+        "focus": "the food was great, the margaritas too"
+      },
+      {
+        "text": "the food was great, the margaritas too but the waitress was too busy being nice to her other larger party than to take better care of my friend and me.",
+        "category": "DRINKS#QUALITY",
+        "gold": "positive",
+        "sentence_lr": "negative",
+        "focus": "the food was great, the margaritas too"
+      }
+    ],
+    "examples_broken": [
+      {
+        "text": "the food was great, the margaritas too but the waitress was too busy being nice to her other larger party than to take better care of my friend and me.",
+        "category": "SERVICE#GENERAL",
+        "gold": "negative",
+        "clause_lr": "positive",
+        "focus": "the waitress was too busy being nice to her other larger party than to take better care of my friend and me."
+      },
+      {
+        "text": "Many people talk about the great pizza and poor service, so it can't just be the rantings of a few dissatisfied customers.",
+        "category": "FOOD#QUALITY",
+        "gold": "positive",
+        "clause_lr": "negative",
+        "focus": "Many people talk about the great pizza and poor service, so it can't just be the rantings of a few dissatisfied customers."
+      },
+      {
+        "text": "\u2013 The sushi here is perfectly good, but for $5 a piece, either the slices of fish should be larger, or there should be no pretense that this is a moderately priced restaurant (even for NYC).",
+        "category": "FOOD#STYLE_OPTIONS",
+        "gold": "negative",
+        "clause_lr": "positive",
+        "focus": "\u2013 The sushi here is perfectly good for $5 a piece, either the slices of fish should be larger, or there should be no pretense that this is a moderately priced restaurant (even for NYC)."
+      },
+      {
+        "text": "While this diner had reasonably good food, the restaurant staff seemed completely indifferent to our presence, and this attitude was reflected in the lack of service.",
+        "category": "FOOD#QUALITY",
+        "gold": "positive",
+        "clause_lr": "negative",
+        "focus": "While this diner had reasonably good food, the restaurant staff seemed completely indifferent to our presence, and this attitude was reflected in the lack of service."
+      },
+      {
+        "text": "\u2013 Had to wait thirty minutes to get in the door on a tuesday morning, but it was so worth it.",
+        "category": "RESTAURANT#MISCELLANEOUS",
+        "gold": "negative",
+        "clause_lr": "neutral",
+        "focus": "\u2013 Had to wait thirty minutes to get in the door on a tuesday morning it was so worth it."
+      }
+    ],
+    "n_fixed_vs_broken_on_mixed": [
+      19,
+      5
+    ],
+    "hotels_transfer": {
+      "n_pairs": 323,
+      "n_mixed_pairs": 43,
+      "majority": {
+        "accuracy": [
+          0.7213622291021672,
+          0.6687306501547987,
+          0.7708978328173375
+        ],
+        "macro_f1": 0.2793764988009592,
+        "accuracy_mixed": 0.4883720930232558,
+        "accuracy_single": 0.7571428571428571
+      },
+      "vader_sentence": {
+        "accuracy": [
+          0.718266253869969,
+          0.6749226006191951,
+          0.7678018575851393
+        ],
+        "macro_f1": 0.517168969455531,
+        "accuracy_mixed": 0.4418604651162791,
+        "accuracy_single": 0.7607142857142857
+      },
+      "sentence_lr": {
+        "accuracy": [
+          0.7708978328173375,
+          0.7275541795665634,
+          0.8173374613003096
+        ],
+        "macro_f1": 0.54647031679552,
+        "accuracy_mixed": 0.3488372093023256,
+        "accuracy_single": 0.8357142857142857
+      },
+      "clause_lr": {
+        "accuracy": [
+          0.8142414860681114,
+          0.7708978328173375,
+          0.8545665634674922
+        ],
+        "macro_f1": 0.5856050671406151,
+        "accuracy_mixed": 0.5116279069767442,
+        "accuracy_single": 0.8607142857142858
+      }
+    }
+  },
+  "mams": {
+    "detection": {
+      "keyword": {
+        "precision": 0.7037815126050421,
+        "recall": 0.7436182019977803,
+        "f1": 0.7231516459794928,
+        "f1_ci": [
+          0.7005820236823129,
+          0.7450369860510965
+        ]
+      },
+      "linear": {
+        "precision": 0.855119825708061,
+        "recall": 0.8712541620421753,
+        "f1": 0.8631115997800989,
+        "f1_ci": [
+          0.8475863062940858,
+          0.8783953206308396
+        ]
+      }
+    },
+    "sentence_level_ceiling": 0.5471698113207547,
+    "polarity": {
+      "n_pairs": 901,
+      "n_mixed_pairs": 901,
+      "majority": {
+        "accuracy": [
+          0.4361820199778024,
+          0.40288568257491675,
+          0.4716981132075472
+        ],
+        "macro_f1": 0.20247295208655333,
+        "accuracy_mixed": 0.4361820199778024,
+        "accuracy_single": null
+      },
+      "vader_sentence": {
+        "accuracy": [
+          0.42508324084350724,
+          0.39289678135405104,
+          0.45615982241953384
+        ],
+        "macro_f1": 0.4202020941073438,
+        "accuracy_mixed": 0.42508324084350724,
+        "accuracy_single": null
+      },
+      "vader_clause": {
+        "accuracy": [
+          0.4439511653718091,
+          0.41065482796892344,
+          0.4750277469478357
+        ],
+        "macro_f1": 0.44002939680328823,
+        "accuracy_mixed": 0.4439511653718091,
+        "accuracy_single": null
+      },
+      "sentence_lr": {
+        "accuracy": [
+          0.46614872364039955,
+          0.43507214206437295,
+          0.4994728079911209
+        ],
+        "macro_f1": 0.4657792702808909,
+        "accuracy_mixed": 0.46614872364039955,
+        "accuracy_single": null
+      },
+      "clause_lr": {
+        "accuracy": [
+          0.6847946725860156,
+          0.6537180910099889,
+          0.7169811320754716
+        ],
+        "macro_f1": 0.672897995167105,
+        "accuracy_mixed": 0.6847946725860156,
+        "accuracy_single": null
+      }
+    },
+    "end_to_end": {
+      "linear+clause_lr": {
+        "precision": 0.6056644880174292,
+        "recall": 0.6170921198668147,
+        "f1": 0.6113249037932931
+      }
+    }
+  },
+  "reference_semeval16_en_rest": {
+    "slot1_f1": {
+      "baseline": 59.928,
+      "best_constrained": 71.494,
+      "best": 73.031
+    },
+    "slot3_acc": {
+      "baseline": 76.484,
+      "best": 88.126
+    },
+    "source": "Pontiki et al. 2016, SemEval-2016 Task 5, Table 4"
+  }
+}
