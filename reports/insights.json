@@ -1,0 +1,910 @@
+{
+  "aspect_score_vs_rating_spearman": 0.6009908996027274,
+  "reviews_with_any_aspect": 0.9827692851462402,
+  "mentions": {
+    "negative": {
+      "color": 452,
+      "comfort": 177,
+      "fabric": 2910,
+      "fit": 5349,
+      "length": 995,
+      "price": 571,
+      "quality": 1941,
+      "style": 2819
+    },
+    "neutral": {
+      "color": 1273,
+      "comfort": 457,
+      "fabric": 3103,
+      "fit": 8222,
+      "length": 1822,
+      "price": 813,
+      "quality": 1555,
+      "style": 3757
+    },
+    "positive": {
+      "color": 7710,
+      "comfort": 8298,
+      "fabric": 6645,
+      "fit": 25831,
+      "length": 5315,
+      "price": 1829,
+      "quality": 2665,
+      "style": 18704
+    }
+  },
+  "drivers": [
+    {
+      "aspect": "fit",
+      "prevalence": 0.17827162675620747,
+      "ame": 0.17864433370187005,
+      "ame_lo": 0.16195409012326437,
+      "ame_hi": 0.1912373471952599,
+      "raw_rate_with": 0.4872366790582404,
+      "raw_rate_without": 0.11473735147050916,
+      "share_of_outcome": 0.4795121951219512
+    },
+    {
+      "aspect": "quality",
+      "prevalence": 0.06693470000883626,
+      "ame": 0.13275810507295732,
+      "ame_lo": 0.1133720866247729,
+      "ame_hi": 0.15558177595036005,
+      "raw_rate_with": 0.5551155115511551,
+      "raw_rate_without": 0.15431601875088782,
+      "share_of_outcome": 0.20512195121951218
+    },
+    {
+      "aspect": "fabric",
+      "prevalence": 0.10665370681275957,
+      "ame": 0.12128202440363633,
+      "ame_lo": 0.10653087311908019,
+      "ame_hi": 0.1371796763827774,
+      "raw_rate_with": 0.49544324772162385,
+      "raw_rate_without": 0.14362017804154303,
+      "share_of_outcome": 0.2917073170731707
+    },
+    {
+      "aspect": "style",
+      "prevalence": 0.10797914641689493,
+      "ame": 0.11994644502199812,
+      "ame_lo": 0.10395129697950486,
+      "ame_hi": 0.1351432350308781,
+      "raw_rate_with": 0.5298690671031097,
+      "raw_rate_without": 0.13893016344725112,
+      "share_of_outcome": 0.31585365853658537
+    },
+    {
+      "aspect": "price",
+      "prevalence": 0.0227091985508527,
+      "ame": 0.11598636636061939,
+      "ame_lo": 0.0795423915527545,
+      "ame_hi": 0.14674359353208397,
+      "raw_rate_with": 0.5389105058365758,
+      "raw_rate_without": 0.17283001808318263,
+      "share_of_outcome": 0.0675609756097561
+    },
+    {
+      "aspect": "length",
+      "prevalence": 0.0402933639657153,
+      "ame": 0.07792669266651235,
+      "ame_lo": 0.05407852249650727,
+      "ame_hi": 0.10972996166370654,
+      "raw_rate_with": 0.47149122807017546,
+      "raw_rate_without": 0.1689531350704355,
+      "share_of_outcome": 0.1048780487804878
+    },
+    {
+      "aspect": "color",
+      "prevalence": 0.01908633029954935,
+      "ame": 0.05552717213516499,
+      "ame_lo": 0.023342984555470365,
+      "ame_hi": 0.09218068803811376,
+      "raw_rate_with": 0.5046296296296297,
+      "raw_rate_without": 0.1748491126925502,
+      "share_of_outcome": 0.05317073170731707
+    },
+    {
+      "aspect": "comfort",
+      "prevalence": 0.007643368383847309,
+      "ame": 0.02037180518798276,
+      "ame_lo": -0.015873228903645557,
+      "ame_hi": 0.05842087623262001,
+      "raw_rate_with": 0.4508670520231214,
+      "raw_rate_without": 0.17906593651217667,
+      "share_of_outcome": 0.01902439024390244
+    }
+  ],
+  "department_aspects": {
+    "Bottoms": {
+      "fit": 0.1543,
+      "length": 0.0434,
+      "fabric": 0.0869,
+      "quality": 0.0658,
+      "color": 0.0178,
+      "style": 0.0707,
+      "comfort": 0.0057,
+      "price": 0.021,
+      "reviews": 3661
+    },
+    "Dresses": {
+      "fit": 0.2026,
+      "length": 0.041,
+      "fabric": 0.1134,
+      "quality": 0.0643,
+      "color": 0.0225,
+      "style": 0.123,
+      "comfort": 0.0052,
+      "price": 0.0236,
+      "reviews": 6144
+    },
+    "Intimate": {
+      "fit": 0.1394,
+      "length": 0.0242,
+      "fabric": 0.1012,
+      "quality": 0.0582,
+      "color": 0.0152,
+      "style": 0.0842,
+      "comfort": 0.0067,
+      "price": 0.0206,
+      "reviews": 1650
+    },
+    "Jackets": {
+      "fit": 0.1527,
+      "length": 0.0319,
+      "fabric": 0.0908,
+      "quality": 0.0788,
+      "color": 0.021,
+      "style": 0.0958,
+      "comfort": 0.008,
+      "price": 0.0259,
+      "reviews": 1002
+    },
+    "Tops": {
+      "fit": 0.1798,
+      "length": 0.0424,
+      "fabric": 0.1114,
+      "quality": 0.0692,
+      "color": 0.0179,
+      "style": 0.1164,
+      "comfort": 0.0101,
+      "price": 0.0222,
+      "reviews": 10046
+    },
+    "Trend": {
+      "fit": 0.2966,
+      "length": 0.0254,
+      "fabric": 0.1864,
+      "quality": 0.0678,
+      "color": 0.0254,
+      "style": 0.2119,
+      "comfort": 0.0,
+      "price": 0.0763,
+      "reviews": 118
+    },
+    "Unknown": {
+      "fit": 0.0769,
+      "length": 0.0,
+      "fabric": 0.0,
+      "quality": 0.0769,
+      "color": 0.0,
+      "style": 0.0,
+      "comfort": 0.0,
+      "price": 0.0,
+      "reviews": 13
+    }
+  },
+  "watchlists": {
+    "fit": {
+      "prior": {
+        "prior_a": 13.702195899893175,
+        "prior_b": 62.391403856413504,
+        "catalog_rate": 0.180070281124498
+      },
+      "top": [
+        {
+          "product_id": 1084,
+          "department": "Dresses",
+          "class_name": "Dresses",
+          "reviews": 72,
+          "complaints": 27.0,
+          "not_recommended": 0.2917,
+          "raw_rate": 0.375,
+          "shrunk_rate": 0.2748,
+          "vs_catalog": 1.5263
+        },
+        {
+          "product_id": 1079,
+          "department": "Dresses",
+          "class_name": "Dresses",
+          "reviews": 59,
+          "complaints": 22.0,
+          "not_recommended": 0.3559,
+          "raw_rate": 0.3729,
+          "shrunk_rate": 0.2643,
+          "vs_catalog": 1.4676
+        },
+        {
+          "product_id": 1075,
+          "department": "Dresses",
+          "class_name": "Dresses",
+          "reviews": 69,
+          "complaints": 24.0,
+          "not_recommended": 0.3333,
+          "raw_rate": 0.3478,
+          "shrunk_rate": 0.2598,
+          "vs_catalog": 1.443
+        },
+        {
+          "product_id": 840,
+          "department": "Tops",
+          "class_name": "Blouses",
+          "reviews": 58,
+          "complaints": 21.0,
+          "not_recommended": 0.3103,
+          "raw_rate": 0.3621,
+          "shrunk_rate": 0.2588,
+          "vs_catalog": 1.4372
+        },
+        {
+          "product_id": 830,
+          "department": "Tops",
+          "class_name": "Blouses",
+          "reviews": 105,
+          "complaints": 32.0,
+          "not_recommended": 0.1905,
+          "raw_rate": 0.3048,
+          "shrunk_rate": 0.2524,
+          "vs_catalog": 1.4015
+        },
+        {
+          "product_id": 1098,
+          "department": "Dresses",
+          "class_name": "Dresses",
+          "reviews": 82,
+          "complaints": 26.0,
+          "not_recommended": 0.2561,
+          "raw_rate": 0.3171,
+          "shrunk_rate": 0.2511,
+          "vs_catalog": 1.3946
+        },
+        {
+          "product_id": 1095,
+          "department": "Dresses",
+          "class_name": "Dresses",
+          "reviews": 323,
+          "complaints": 84.0,
+          "not_recommended": 0.2105,
+          "raw_rate": 0.2601,
+          "shrunk_rate": 0.2448,
+          "vs_catalog": 1.3595
+        },
+        {
+          "product_id": 880,
+          "department": "Tops",
+          "class_name": "Knits",
+          "reviews": 39,
+          "complaints": 14.0,
+          "not_recommended": 0.2564,
+          "raw_rate": 0.359,
+          "shrunk_rate": 0.2407,
+          "vs_catalog": 1.3367
+        },
+        {
+          "product_id": 942,
+          "department": "Tops",
+          "class_name": "Sweaters",
+          "reviews": 35,
+          "complaints": 13.0,
+          "not_recommended": 0.2857,
+          "raw_rate": 0.3714,
+          "shrunk_rate": 0.2404,
+          "vs_catalog": 1.3348
+        },
+        {
+          "product_id": 1087,
+          "department": "Dresses",
+          "class_name": "Dresses",
+          "reviews": 124,
+          "complaints": 34.0,
+          "not_recommended": 0.3387,
+          "raw_rate": 0.2742,
+          "shrunk_rate": 0.2384,
+          "vs_catalog": 1.3239
+        },
+        {
+          "product_id": 868,
+          "department": "Tops",
+          "class_name": "Knits",
+          "reviews": 414,
+          "complaints": 103.0,
+          "not_recommended": 0.2536,
+          "raw_rate": 0.2488,
+          "shrunk_rate": 0.2381,
+          "vs_catalog": 1.3224
+        },
+        {
+          "product_id": 838,
+          "department": "Tops",
+          "class_name": "Blouses",
+          "reviews": 37,
+          "complaints": 13.0,
+          "not_recommended": 0.3514,
+          "raw_rate": 0.3514,
+          "shrunk_rate": 0.2361,
+          "vs_catalog": 1.3112
+        },
+        {
+          "product_id": 841,
+          "department": "Tops",
+          "class_name": "Blouses",
+          "reviews": 25,
+          "complaints": 10.0,
+          "not_recommended": 0.4,
+          "raw_rate": 0.4,
+          "shrunk_rate": 0.2345,
+          "vs_catalog": 1.302
+        },
+        {
+          "product_id": 1092,
+          "department": "Dresses",
+          "class_name": "Dresses",
+          "reviews": 219,
+          "complaints": 55.0,
+          "not_recommended": 0.2237,
+          "raw_rate": 0.2511,
+          "shrunk_rate": 0.2328,
+          "vs_catalog": 1.2929
+        },
+        {
+          "product_id": 1107,
+          "department": "Dresses",
+          "class_name": "Dresses",
+          "reviews": 26,
+          "complaints": 10.0,
+          "not_recommended": 0.2308,
+          "raw_rate": 0.3846,
+          "shrunk_rate": 0.2322,
+          "vs_catalog": 1.2893
+        }
+      ]
+    },
+    "quality": {
+      "prior": {
+        "prior_a": 11.417486511425022,
+        "prior_b": 158.31111894199768,
+        "catalog_rate": 0.06726907630522089
+      },
+      "top": [
+        {
+          "product_id": 986,
+          "department": "Jackets",
+          "class_name": "Jackets",
+          "reviews": 31,
+          "complaints": 9.0,
+          "not_recommended": 0.3871,
+          "raw_rate": 0.2903,
+          "shrunk_rate": 0.1017,
+          "vs_catalog": 1.5121
+        },
+        {
+          "product_id": 861,
+          "department": "Tops",
+          "class_name": "Knits",
+          "reviews": 228,
+          "complaints": 27.0,
+          "not_recommended": 0.1711,
+          "raw_rate": 0.1184,
+          "shrunk_rate": 0.0966,
+          "vs_catalog": 1.4359
+        },
+        {
+          "product_id": 838,
+          "department": "Tops",
+          "class_name": "Blouses",
+          "reviews": 37,
+          "complaints": 8.0,
+          "not_recommended": 0.3514,
+          "raw_rate": 0.2162,
+          "shrunk_rate": 0.0939,
+          "vs_catalog": 1.3963
+        },
+        {
+          "product_id": 862,
+          "department": "Tops",
+          "class_name": "Knits",
+          "reviews": 778,
+          "complaints": 73.0,
+          "not_recommended": 0.1825,
+          "raw_rate": 0.0938,
+          "shrunk_rate": 0.0891,
+          "vs_catalog": 1.3241
+        },
+        {
+          "product_id": 1035,
+          "department": "Bottoms",
+          "class_name": "Jeans",
+          "reviews": 132,
+          "complaints": 15.0,
+          "not_recommended": 0.1439,
+          "raw_rate": 0.1136,
+          "shrunk_rate": 0.0876,
+          "vs_catalog": 1.3015
+        },
+        {
+          "product_id": 826,
+          "department": "Tops",
+          "class_name": "Blouses",
+          "reviews": 30,
+          "complaints": 6.0,
+          "not_recommended": 0.2667,
+          "raw_rate": 0.2,
+          "shrunk_rate": 0.0872,
+          "vs_catalog": 1.2964
+        },
+        {
+          "product_id": 975,
+          "department": "Jackets",
+          "class_name": "Jackets",
+          "reviews": 113,
+          "complaints": 13.0,
+          "not_recommended": 0.2301,
+          "raw_rate": 0.115,
+          "shrunk_rate": 0.0864,
+          "vs_catalog": 1.2839
+        },
+        {
+          "product_id": 1150,
+          "department": "Dresses",
+          "class_name": "Dresses",
+          "reviews": 22,
+          "complaints": 5.0,
+          "not_recommended": 0.1818,
+          "raw_rate": 0.2273,
+          "shrunk_rate": 0.0856,
+          "vs_catalog": 1.2729
+        },
+        {
+          "product_id": 1046,
+          "department": "Bottoms",
+          "class_name": "Pants",
+          "reviews": 24,
+          "complaints": 5.0,
+          "not_recommended": 0.2917,
+          "raw_rate": 0.2083,
+          "shrunk_rate": 0.0847,
+          "vs_catalog": 1.2598
+        },
+        {
+          "product_id": 820,
+          "department": "Tops",
+          "class_name": "Blouses",
+          "reviews": 202,
+          "complaints": 20.0,
+          "not_recommended": 0.1584,
+          "raw_rate": 0.099,
+          "shrunk_rate": 0.0845,
+          "vs_catalog": 1.2564
+        },
+        {
+          "product_id": 879,
+          "department": "Tops",
+          "class_name": "Knits",
+          "reviews": 50,
+          "complaints": 7.0,
+          "not_recommended": 0.24,
+          "raw_rate": 0.14,
+          "shrunk_rate": 0.0838,
+          "vs_catalog": 1.246
+        },
+        {
+          "product_id": 844,
+          "department": "Tops",
+          "class_name": "Blouses",
+          "reviews": 50,
+          "complaints": 7.0,
+          "not_recommended": 0.38,
+          "raw_rate": 0.14,
+          "shrunk_rate": 0.0838,
+          "vs_catalog": 1.246
+        },
+        {
+          "product_id": 927,
+          "department": "Tops",
+          "class_name": "Sweaters",
+          "reviews": 207,
+          "complaints": 20.0,
+          "not_recommended": 0.1981,
+          "raw_rate": 0.0966,
+          "shrunk_rate": 0.0834,
+          "vs_catalog": 1.2397
+        },
+        {
+          "product_id": 1047,
+          "department": "Bottoms",
+          "class_name": "Pants",
+          "reviews": 76,
+          "complaints": 9.0,
+          "not_recommended": 0.1579,
+          "raw_rate": 0.1184,
+          "shrunk_rate": 0.0831,
+          "vs_catalog": 1.2352
+        },
+        {
+          "product_id": 825,
+          "department": "Tops",
+          "class_name": "Blouses",
+          "reviews": 89,
+          "complaints": 10.0,
+          "not_recommended": 0.2135,
+          "raw_rate": 0.1124,
+          "shrunk_rate": 0.0828,
+          "vs_catalog": 1.2306
+        }
+      ]
+    },
+    "fabric": {
+      "prior": {
+        "prior_a": 9.26850759821606,
+        "prior_b": 77.98511780654005,
+        "catalog_rate": 0.10622489959839357
+      },
+      "top": [
+        {
+          "product_id": 871,
+          "department": "Tops",
+          "class_name": "Knits",
+          "reviews": 50,
+          "complaints": 16.0,
+          "not_recommended": 0.2,
+          "raw_rate": 0.32,
+          "shrunk_rate": 0.1841,
+          "vs_catalog": 1.7331
+        },
+        {
+          "product_id": 1104,
+          "department": "Dresses",
+          "class_name": "Dresses",
+          "reviews": 176,
+          "complaints": 37.0,
+          "not_recommended": 0.2386,
+          "raw_rate": 0.2102,
+          "shrunk_rate": 0.1758,
+          "vs_catalog": 1.6546
+        },
+        {
+          "product_id": 818,
+          "department": "Tops",
+          "class_name": "Blouses",
+          "reviews": 52,
+          "complaints": 15.0,
+          "not_recommended": 0.3654,
+          "raw_rate": 0.2885,
+          "shrunk_rate": 0.1743,
+          "vs_catalog": 1.6406
+        },
+        {
+          "product_id": 1087,
+          "department": "Dresses",
+          "class_name": "Dresses",
+          "reviews": 124,
+          "complaints": 25.0,
+          "not_recommended": 0.3387,
+          "raw_rate": 0.2016,
+          "shrunk_rate": 0.1622,
+          "vs_catalog": 1.5271
+        },
+        {
+          "product_id": 986,
+          "department": "Jackets",
+          "class_name": "Jackets",
+          "reviews": 31,
+          "complaints": 9.0,
+          "not_recommended": 0.3871,
+          "raw_rate": 0.2903,
+          "shrunk_rate": 0.1545,
+          "vs_catalog": 1.4543
+        },
+        {
+          "product_id": 939,
+          "department": "Tops",
+          "class_name": "Sweaters",
+          "reviews": 80,
+          "complaints": 16.0,
+          "not_recommended": 0.1125,
+          "raw_rate": 0.2,
+          "shrunk_rate": 0.1511,
+          "vs_catalog": 1.4223
+        },
+        {
+          "product_id": 1086,
+          "department": "Dresses",
+          "class_name": "Dresses",
+          "reviews": 283,
+          "complaints": 46.0,
+          "not_recommended": 0.1731,
+          "raw_rate": 0.1625,
+          "shrunk_rate": 0.1493,
+          "vs_catalog": 1.4052
+        },
+        {
+          "product_id": 937,
+          "department": "Tops",
+          "class_name": "Sweaters",
+          "reviews": 43,
+          "complaints": 10.0,
+          "not_recommended": 0.3721,
+          "raw_rate": 0.2326,
+          "shrunk_rate": 0.1479,
+          "vs_catalog": 1.3926
+        },
+        {
+          "product_id": 861,
+          "department": "Tops",
+          "class_name": "Knits",
+          "reviews": 228,
+          "complaints": 37.0,
+          "not_recommended": 0.1711,
+          "raw_rate": 0.1623,
+          "shrunk_rate": 0.1468,
+          "vs_catalog": 1.3817
+        },
+        {
+          "product_id": 1079,
+          "department": "Dresses",
+          "class_name": "Dresses",
+          "reviews": 59,
+          "complaints": 12.0,
+          "not_recommended": 0.3559,
+          "raw_rate": 0.2034,
+          "shrunk_rate": 0.1454,
+          "vs_catalog": 1.369
+        },
+        {
+          "product_id": 1126,
+          "department": "Jackets",
+          "class_name": "Outerwear",
+          "reviews": 39,
+          "complaints": 9.0,
+          "not_recommended": 0.1795,
+          "raw_rate": 0.2308,
+          "shrunk_rate": 0.1447,
+          "vs_catalog": 1.3622
+        },
+        {
+          "product_id": 1075,
+          "department": "Dresses",
+          "class_name": "Dresses",
+          "reviews": 69,
+          "complaints": 13.0,
+          "not_recommended": 0.3333,
+          "raw_rate": 0.1884,
+          "shrunk_rate": 0.1425,
+          "vs_catalog": 1.3416
+        },
+        {
+          "product_id": 916,
+          "department": "Tops",
+          "class_name": "Fine gauge",
+          "reviews": 28,
+          "complaints": 7.0,
+          "not_recommended": 0.0714,
+          "raw_rate": 0.25,
+          "shrunk_rate": 0.1412,
+          "vs_catalog": 1.3288
+        },
+        {
+          "product_id": 858,
+          "department": "Tops",
+          "class_name": "Knits",
+          "reviews": 21,
+          "complaints": 6.0,
+          "not_recommended": 0.381,
+          "raw_rate": 0.2857,
+          "shrunk_rate": 0.141,
+          "vs_catalog": 1.3278
+        },
+        {
+          "product_id": 868,
+          "department": "Tops",
+          "class_name": "Knits",
+          "reviews": 414,
+          "complaints": 61.0,
+          "not_recommended": 0.2536,
+          "raw_rate": 0.1473,
+          "shrunk_rate": 0.1402,
+          "vs_catalog": 1.3197
+        }
+      ]
+    }
+  },
+  "mismatch_audit": [
+    {
+      "group": "4-5 stars, text reads negative",
+      "reviews": 113,
+      "recommended_rate": 0.8495575221238938
+    },
+    {
+      "group": "4-5 stars, all",
+      "reviews": 17442,
+      "recommended_rate": 0.9892787524366472
+    },
+    {
+      "group": "1-2 stars, text reads positive",
+      "reviews": 83,
+      "recommended_rate": 0.27710843373493976
+    },
+    {
+      "group": "1-2 stars, all",
+      "reviews": 2369,
+      "recommended_rate": 0.046010975094976786
+    }
+  ],
+  "mismatch_examples": {
+    "high_stars_negative_text": [
+      {
+        "rating": 4,
+        "recommended": 0,
+        "p_negative": 0.956,
+        "text": "Returned immediately. First, the product arrived in a very small bag that made for many, many wrinkles - almost impossible to determine what it might look like. shame on retailer for sending their items in this manner. secondly, i don't know how individuals wear this with a bra. the back is cut so low that my bra back band partially showed - not my idea of a good look. third, the front necessitated a cami, and there is no way a cami can be worn due to how it is cut in the back. returning now, and i just received it."
+      },
+      {
+        "rating": 4,
+        "recommended": 0,
+        "p_negative": 0.938,
+        "text": "Unfortunately, the other reviews were accurate. i thought i could still make it work because i loved the design. but alas the dress is incredibly see-through. i tried using it like a bathing suit cover up, unbuttoned, like one of the models shows - but it looked very strange. would have definitely kept this dress for the beach if it weren't completely see-through."
+      },
+      {
+        "rating": 4,
+        "recommended": 1,
+        "p_negative": 0.936,
+        "text": "Pretty top. I loved the way this top fit and i am a total sucker for floral prints. i took my normal medium (5'5\" 150lb). unfortunately the material was very thin, scratchy and had a horrible chemical smell. back it went."
+      },
+      {
+        "rating": 4,
+        "recommended": 0,
+        "p_negative": 0.927,
+        "text": "Fits like a bag :(. I was stoked to get this dress, and it is truly beautiful, but the fit is so awful. it was like being swallowed up by a bag. i ordered my usual size 6; i'm 5'7\" 140 lbs, and a bra size 34dd, but the dress just fell on me like a sack. i was so disappointed!! had to return."
+      },
+      {
+        "rating": 5,
+        "recommended": 1,
+        "p_negative": 0.91,
+        "text": "Beautiful top. I love this shirt but it was huge! i ordered a small and i was drowning in it. unfortunately i had to return it."
+      },
+      {
+        "rating": 4,
+        "recommended": 1,
+        "p_negative": 0.892,
+        "text": "Not for petites : (. Unfortunately had to return this. i loved it but just doesn't work for my petite size."
+      },
+      {
+        "rating": 5,
+        "recommended": 0,
+        "p_negative": 0.89,
+        "text": "Houndstooth. This an absolutely beautiful quality stylish coat but through no fault of the coat, i had to return it because i looked like a bear in it. i'm too short and too round around the middle for this type check and this type material. i wouldn't want to discourage anyone from trying it."
+      },
+      {
+        "rating": 4,
+        "recommended": 0,
+        "p_negative": 0.882,
+        "text": "I bought this top after seeing it featured on a style blog. i was really excited to wear it until i realized how see thru it was. i had to put a cami underneath which detracted from the beauty of the top. even my flesh toned bra showed thru so i sadly had to return it."
+      }
+    ],
+    "low_stars_positive_text": [
+      {
+        "rating": 1,
+        "recommended": 1,
+        "p_positive": 0.993,
+        "text": "Great dress. Such a great dress. fit is flattering. the small v cut in the front and beading around the neckline keep it from becoming a boring lbd. classy enough to wear to a funeral but can be dressed up with some killer shoes. thrilled with purchase!"
+      },
+      {
+        "rating": 1,
+        "recommended": 1,
+        "p_positive": 0.992,
+        "text": "Perfect for summer!. Love this top! it's pretty, unique and well made. i did size down to a small for reference and still have a slightly oversized look."
+      },
+      {
+        "rating": 1,
+        "recommended": 1,
+        "p_positive": 0.979,
+        "text": "Great t. I love this t-shirt because it has the combination of elegance and relazation to a \"t\".\r\nit's soft, pretty and covers my wide bottom well."
+      },
+      {
+        "rating": 1,
+        "recommended": 1,
+        "p_positive": 0.976,
+        "text": "Beautiful jacket and i got lots of compliments. true to size. it's not thick but it's very warm."
+      },
+      {
+        "rating": 2,
+        "recommended": 1,
+        "p_positive": 0.971,
+        "text": "Classic versital shirt. I purchased this shirt in white and black. the white is more ivory-isn, and is a bit thin/see through. the shirts can be worn with jeans, or dressed up with a skirt. i just wish it was a little more form fitting. i do like the hint of stretch in the fabric! very comfortable as well!"
+      },
+      {
+        "rating": 2,
+        "recommended": 0,
+        "p_positive": 0.969,
+        "text": "Love but also very annoying. I love this tank, it is so comfortable but it does have its flaws. it rolls up every time i walk or do anything, it becomes very bothersome."
+      },
+      {
+        "rating": 1,
+        "recommended": 1,
+        "p_positive": 0.962,
+        "text": "This is an extremely flattering dress. i couldn't resist buying it, even though i didn't come into the store looking for a dressier dress, which i feel this is. once i tried it on, i had to purchase it. its one of those things that i know i won't regret because at some point, an occasion will show up that i'll wear it to. its soft, comfy and flowing and accentuates the body's curves without being too tight or clingy. its a classic!"
+      },
+      {
+        "rating": 1,
+        "recommended": 1,
+        "p_positive": 0.935,
+        "text": "Beautiful dress; so excited to wear it!!!. I saw this dress in the catalog and had to have it. when i went to the store it was sold out so i had them order and ship it to me in two sizes - my regular and one size larger. when i got them, i tried on my regular size first and it was just perfect! beautiful pattern and material. light and airy. sexy with the low-cut \"keyhole.\" i am sooo happy with my purchase."
+      }
+    ]
+  },
+  "negative_reviews_with_negative_aspect": 0.8273533136344449,
+  "missed_with_some_aspect_mention": 0.9290953545232273,
+  "missed_topics": [
+    [
+      "just",
+      "fit",
+      "didn",
+      "waist",
+      "look",
+      "nice",
+      "skirt",
+      "work"
+    ],
+    [
+      "dress",
+      "colors",
+      "great",
+      "lovely",
+      "cut",
+      "store",
+      "slip",
+      "wear"
+    ],
+    [
+      "small",
+      "runs",
+      "size",
+      "big",
+      "medium",
+      "large",
+      "ordered",
+      "wear"
+    ],
+    [
+      "shirt",
+      "like",
+      "love",
+      "wanted",
+      "soft",
+      "fabric",
+      "short",
+      "really"
+    ],
+    [
+      "pants",
+      "color",
+      "don",
+      "like",
+      "washed",
+      "ordered",
+      "pair",
+      "day"
+    ],
+    [
+      "sweater",
+      "worn",
+      "long",
+      "sheds",
+      "retailer",
+      "bit",
+      "arms",
+      "looked"
+    ]
+  ],
+  "oof_accuracy": 0.8314924449942565
+}
