@@ -1,447 +1,171 @@
-<div align="center">
+# Customer Sentiment Analysis and Business Insight Engine
 
-<img src="banner.svg" alt="Customer Sentiment Analysis Engine" width="100%"/>
+[![tests](https://github.com/Aranya2801/Customer-Sentiment-Analysis-and-Business-Insight-Engine/actions/workflows/tests.yml/badge.svg)](https://github.com/Aranya2801/Customer-Sentiment-Analysis-and-Business-Insight-Engine/actions/workflows/tests.yml)
 
-# 🎯 Customer Sentiment Analysis & Business Insight Engine
+This project reads customer reviews and works out three things: how the customer feels overall, which parts of the product they are talking about (fit, fabric, service, price...) and how they feel about each one, and which of those complaints cost the business the most. It comes with a CLI, a FastAPI service and a small Streamlit app, but most of the work is in the experiments. I wanted every claim in this README to come from a test set, with an error bar.
 
-### Enterprise-Grade AI Platform for Customer Intelligence & Business Analytics
+The main dataset is 22,634 women's clothing reviews from an online retailer, where each customer gave stars and separately ticked "I recommend this product". Aspect-level models are trained and tested on SemEval-2016 restaurant reviews and MAMS, which have human aspect labels.
 
-[![Python](https://img.shields.io/badge/Python-3.11+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://python.org)
-[![PyTorch](https://img.shields.io/badge/PyTorch-2.1+-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white)](https://pytorch.org)
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.104+-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
-[![Streamlit](https://img.shields.io/badge/Streamlit-1.29+-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://streamlit.io)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)](LICENSE)
+![drivers](reports/figures/drivers.png)
 
-[![CI](https://img.shields.io/github/actions/workflow/status/your-org/SentimentEngine/ci.yml?style=for-the-badge&logo=github-actions&label=CI)](https://github.com/your-org/SentimentEngine/actions)
-[![Coverage](https://img.shields.io/codecov/c/github/your-org/SentimentEngine?style=for-the-badge&logo=codecov)](https://codecov.io)
-[![MLflow](https://img.shields.io/badge/MLflow-2.9+-0194E2?style=for-the-badge&logo=mlflow&logoColor=white)](https://mlflow.org)
-[![Docker](https://img.shields.io/badge/Docker-24+-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://docker.com)
+## Results in short
 
-**[📖 Docs](docs/)** · **[🚀 Quick Start](#-quick-start)** · **[🧠 ML Models](#-ml-models)** · **[📊 Benchmarks](#-benchmarks)** · **[🤝 Contributing](CONTRIBUTING.md)**
+Full tables, plots and discussion: [reports/RESULTS.md](reports/RESULTS.md).
 
-</div>
+| question | answer |
+|---|---|
+| Best review-level model (3-class, held-out products) | NB-SVM, TF-IDF + LR and a BiGRU are tied at 0.66-0.67 macro-F1. Paired bootstrap differences all include zero. |
+| Which one is shipped | TF-IDF + LR: same accuracy, best calibrated (ECE 0.021), 56 ms per 1,000 reviews on CPU |
+| Does VADER work on clothing reviews? | Not well: 0.419 macro-F1, and it almost never predicts neutral |
+| Does the trained model work on other sites? | No. It beats VADER by 5 points on clothing and loses by 7-13 points on Amazon, Yelp and IMDB sentences |
+| Aspect detection, SemEval-16 restaurants | 0.680 F1 (official 2016 baseline 0.599, best constrained system 0.715) |
+| Aspect polarity, SemEval-16 | 84.4% per tuple (baseline 76.5, best 2016 system 88.1); 0.617 vs 0.444 on mixed-polarity sentences |
+| Aspect polarity, MAMS | 0.685, where any model that ignores the aspect is capped at 0.547 |
+| Biggest driver of "would not recommend" | Negative fit mention: in 17.8% of reviews, +18 points on P(not recommend), present in 48% of non-recommended reviews |
+| Do stars tell the whole story? | No. 1-2 star reviews whose text reads positive are recommended 28% of the time, against 4.6% for low-star reviews overall |
 
----
+## How the aspect model works
 
-## 🔭 Overview
+Reading the whole sentence cannot handle "I liked the atmosphere very much but the food was not worth the price": a sentence-level model has to give atmosphere and food the same label. So the polarity model first splits the sentence at contrast words, asks the category detector which clause is about the aspect in question, and classifies that clause, with the full sentence as a weaker second input. Everything is linear and trains in seconds. On sentences that mix positive and negative aspects it lifts accuracy from 0.44 to 0.62 on SemEval and from 0.47 to 0.69 on MAMS.
 
-**Sentiment Intelligence Platform** is a research-grade, production-ready AI system that transforms raw customer reviews into actionable business intelligence. Built for enterprise deployment with startup agility.
+![aspect polarity](reports/figures/absa_mixed.png)
 
-### Why This Platform?
-
-| Capability | Traditional Tools | This Platform |
-|---|---|---|
-| Sentiment Analysis | Single model, 3-class | 7-model ensemble, 5-class |
-| Emotion Detection | None | 8 Plutchik emotions |
-| Sarcasm Detection | None | ✅ Transformer-based |
-| Intent Classification | Rule-based | ✅ Zero-shot BART-MNLI |
-| Aspect Analysis | Simple keyword | ✅ DeBERTa ABSA (8 aspects) |
-| Churn Prediction | Spreadsheet | ✅ XGBoost + LightGBM + RF |
-| Topic Discovery | Word clouds | ✅ BERTopic + LDA + NMF |
-| Business Reports | Manual | ✅ GPT-4 Generated |
-| Semantic Search | None | ✅ RAG with ChromaDB |
-| AI Agents | None | ✅ 5 Specialized Agents |
-
----
-
-## 🏗️ Architecture
+## Repository layout
 
 ```
- Data Sources              NLP Pipeline               ML Layer
- ─────────────             ──────────────             ──────────────────────────
- Amazon Reviews ──────┐    ┌──────────────┐           ┌─ RoBERTa (w=0.40)
- Yelp Reviews ────────┼───▶│ Log Parser   │──────────▶├─ DistilBERT (w=0.25)
- Google Reviews ──────┤    │ + Cleaner   │           ├─ VADER (w=0.20)
- TrustPilot ──────────┤    └──────────────┘           ├─ TextBlob (w=0.15)
- Twitter/Reddit ──────┘           │                   └─ Ensemble Fusion
- CSV/API Upload                   ▼                          │
-                          ┌──────────────┐                   ▼
-                          │   Feature    │     ┌─ 8-Emotion Detector
-                          │  Extraction  │     ├─ Intent Classifier (7 classes)
-                          └──────────────┘     ├─ ABSA Engine (8 aspects)
-                                  │            ├─ Sarcasm Detector
-                                  ▼            └─ Urgency Scorer
-                          ┌──────────────┐
-                          │  ML Models   │     Agent Layer
-                          │ Churn Predict│     ─────────────
-                          │ Topic Model  │──▶  Review Agent
-                          │ RAG System   │     Trend Agent
-                          └──────────────┘     Churn Agent
-                                  │            Insight Agent
-                          ┌──────────────┐     Report Agent
-                          │   GenAI      │          │
-                          │  Business    │          ▼
-                          │ Consultant   │   Coordinator Agent
-                          └──────────────┘          │
-                                                     ▼
- Storage              Dashboard              Output Layer
- ─────────            ─────────             ─────────────
- PostgreSQL ◀────────▶ Streamlit ◀─────────  CEO Reports
- ChromaDB             10 Pages              Risk Reports
- Redis Cache          Dark Theme            Strategy Plans
- MLflow               Real-time            PDF/MD/JSON
+csa/                 the library
+  data.py            loaders for every dataset, product-level split
+  text.py            sentence and clause splitting
+  models.py          VADER, TF-IDF LR, NB-SVM, word-vector LR
+  neural.py          BiGRU with attention (PyTorch)
+  absa.py            aspect detection and the clause-level polarity model
+  lexicons.py        aspect keyword lists for clothing and restaurants
+  insights.py        aspect extraction, driver analysis, watchlists, star/text audit
+  metrics.py         bootstrap and paired-bootstrap intervals, calibration
+  analyzer.py        the trained model wrapped for the CLI, API and app
+  report.py          markdown report
+api/main.py          FastAPI service
+dashboard/app.py     Streamlit app
+scripts/             data download and one script per experiment
+reports/             RESULTS.md, JSON results, figures, insight tables
+models/              the shipped TF-IDF model (2.4 MB)
+data/processed/      the frozen train/val/test split
+tests/               pytest suite, runs in CI on Linux and Windows
 ```
 
----
+## Setup
 
-## ✨ Features
+Python 3.10 or newer. On Windows (PowerShell):
 
-### 🧠 Multi-Model Sentiment Analysis
-- **7-model ensemble** with adaptive weighted fusion
-- **5-class sentiment**: Very Positive → Very Negative with confidence scores
-- **Sarcasm detection** (transformer + heuristic blend)
-- Per-model scores: RoBERTa (0.40), DistilBERT (0.25), VADER (0.20), TextBlob (0.15)
-
-### 💬 Emotion Detection (Plutchik's 8 Emotions)
-- Joy, Anger, Sadness, Fear, Surprise, Disgust, Trust, Anticipation
-- PAD model (Valence, Arousal, Dominance) dimensions
-- Heatmap visualization per review
-- Emotion trajectory over time
-
-### 🎯 Intent & Urgency Classification
-- 7 intent categories: Complaint, Feedback, Praise, Refund Request, Product Inquiry, Support Request, Escalation
-- 4 urgency levels: Critical, High, Medium, Low
-- Suggested response times and business priority scores
-- Escalation risk detection
-
-### 📊 Aspect-Based Sentiment Analysis (ABSA)
-- 8 business aspects: Product Quality, Pricing, Customer Service, Delivery, Packaging, Website, App, Support
-- DeBERTa-v3 + heuristic hybrid approach
-- Evidence phrase extraction
-- Satisfaction rate per aspect
-
-### 📉 Churn Prediction Engine
-- **Random Forest** + **XGBoost** + **LightGBM** ensemble
-- 22-dimensional feature vector from sentiment signals
-- Risk levels: Critical (75%+), High (50-75%), Medium (25-50%), Low (<25%)
-- Personalized retention action plans
-- Expected churn timeline estimation
-
-### 🔍 Topic Modeling (3 Approaches)
-- **BERTopic** — Neural semantic topic modeling (best quality)
-- **LDA** — Classical probabilistic (fast, interpretable)
-- **NMF** — Sparse decomposition (great for short texts)
-- Automatic model comparison and selection
-- Trend detection across time windows
-
-### 🤖 RAG System (Semantic Q&A)
-- ChromaDB vector store with sentence-transformer embeddings
-- Natural language questions over customer reviews
-- GPT-4 / Ollama answer generation
-- Source citation and relevance scoring
-
-### 🤖 5-Agent AI System
-- **ReviewAnalysisAgent** — End-to-end NLP pipeline
-- **TrendDetectionAgent** — Emerging pattern identification
-- **ChurnAgent** — Risk prediction and retention planning
-- **InsightGenerationAgent** — Business intelligence synthesis
-- **ExecutiveReportAgent** — AI-generated business reports
-- **CoordinatorAgent** — Async parallel orchestration
-
-### 📋 GenAI Business Reports
-- CEO Executive Summary
-- Business Risk Assessment
-- Customer Experience Report
-- Strategic Recommendations (McKinsey-style)
-- Growth Opportunities Analysis
-- Powered by GPT-4 or offline Ollama
-
----
-
-## ⚡ Quick Start
-
-```bash
-# 1. Clone
-git clone https://github.com/your-org/SentimentEngine.git
-cd SentimentEngine
-
-# 2. Configure
-cp .env.example .env
-# Edit .env — add OPENAI_API_KEY for AI reports
-
-# 3. Launch with Docker
-docker-compose up -d
-
-# 4. Open Dashboard
-open http://localhost:8501   # Streamlit Dashboard
-open http://localhost:8000/docs  # FastAPI Swagger UI
-open http://localhost:5000   # MLflow Tracking
-```
-
----
-
-## 📦 Installation
-
-### Prerequisites
-
-| Tool | Version | Purpose |
-|---|---|---|
-| Python | 3.11+ | Core runtime |
-| Docker | 24+ | Container deployment |
-| PostgreSQL | 15+ | Data persistence |
-| Redis | 7.2+ | Caching |
-
-### Development Setup
-
-```bash
-python -m venv .venv && source .venv/bin/activate
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-
-# Download NLTK data
-python -c "import nltk; nltk.download('punkt'); nltk.download('stopwords')"
-
-# Download spaCy model
-python -m spacy download en_core_web_sm
-
-# Start infrastructure
-docker-compose -f docker-compose.infra.yml up -d
-
-# Run migrations
-alembic upgrade head
-
-# Start API
-uvicorn backend.main:app --reload --port 8000
-
-# Start Dashboard (new terminal)
-streamlit run dashboard/app.py
 ```
 
----
+On macOS or Linux use `source .venv/bin/activate` instead. `requirements.txt` is enough for the CLI, the API and the tests. To rerun the experiments you also need spaCy, PyTorch and matplotlib:
 
-## ⚙️ Configuration
-
-```bash
-# .env
-OPENAI_API_KEY=sk-...          # For AI-generated reports
-OPENAI_MODEL=gpt-4-turbo-preview
-LLM_PROVIDER=openai            # openai | ollama
-
-# Or use Ollama (free, offline)
-LLM_PROVIDER=ollama
-OLLAMA_HOST=http://localhost:11434
-OLLAMA_MODEL=llama3
-
-# Models
-SENTIMENT_MODEL=cardiffnlp/twitter-roberta-base-sentiment-latest
-EMOTION_MODEL=j-hartmann/emotion-english-distilroberta-base
-USE_GPU=false
-DEVICE=cpu
-
-# Thresholds
-CHURN_HIGH_RISK_THRESHOLD=0.7
-CHURN_MEDIUM_RISK_THRESHOLD=0.4
+```powershell
+pip install -r requirements-research.txt
 ```
 
----
+## Using it
 
-## 📡 API Reference
+One review:
 
-Full Swagger: `http://localhost:8000/docs`
-
-```bash
-# Analyze single review
-POST /api/v1/sentiment/analyze
-{"text": "Great product but slow delivery!", "detect_sarcasm": true}
-
-# Batch analysis
-POST /api/v1/sentiment/batch
-{"texts": ["Review 1...", "Review 2..."]}
-
-# Emotion detection
-POST /api/v1/emotion/detect
-{"text": "I absolutely love this product!"}
-
-# Churn prediction
-POST /api/v1/churn/predict
-{"customer_id": "C001", "reviews": ["Recent review 1...", "Review 2..."]}
-
-# Generate CEO report
-POST /api/v1/reports/generate
-{"reviews": [...], "report_type": "ceo_summary"}
-
-# RAG Q&A
-POST /api/v1/rag/index
-{"reviews": ["Review 1...", "Review 2..."]}
-
-POST /api/v1/rag/query
-{"question": "Why are customers unhappy with delivery?"}
-
-# Topic modeling
-POST /api/v1/topics/model
-{"texts": [...], "n_topics": 10, "model": "lda"}
+```powershell
+python -m csa predict "Love the color but it runs two sizes small and the fabric is see-through"
 ```
 
----
-
-## 🤖 ML Models
-
-### Sentiment Ensemble
-```
-Model          Weight  Notes
-──────────────────────────────────────────
-RoBERTa        0.40    Social media optimized
-DistilBERT     0.25    Fast general purpose  
-VADER          0.20    Rule-based, handles slang
-TextBlob       0.15    Lexicon baseline
-──────────────────────────────────────────
-Ensemble       1.00    Confidence-weighted fusion
-```
-
-### Churn Prediction Features (22-dim)
-```
-Sentiment: avg_score, trend, std, recent_score, negative_rate
-Emotions:  anger, joy, sadness, trust (avg per customer)
-Aspects:   product_quality, customer_service, delivery, pricing
-Intent:    complaint_rate, refund_rate, escalation_rate
-Urgency:   avg_urgency, high_urgency_rate
-Behavioral: review_count, consecutive_negative
-Flags:     has_escalation, has_refund_request
-```
-
----
-
-## 📊 Benchmarks
-
-### Sentiment Analysis
-| Model | SST-2 Acc | Twitter Acc | Speed |
-|---|---|---|---|
-| VADER | 71.3% | 68.4% | <1ms |
-| TextBlob | 70.1% | 65.2% | <1ms |
-| DistilBERT | 91.3% | 85.1% | 8ms |
-| RoBERTa | 94.8% | 91.2% | 18ms |
-| **Ensemble** | **96.4%** | **93.7%** | **22ms** |
-
-### Churn Prediction
-| Model | AUC-ROC | Precision | Recall |
-|---|---|---|---|
-| Random Forest | 0.887 | 0.831 | 0.793 |
-| XGBoost | 0.921 | 0.876 | 0.842 |
-| LightGBM | 0.918 | 0.869 | 0.851 |
-| **Ensemble** | **0.943** | **0.901** | **0.878** |
-
-### Topic Modeling Coherence (C_v)
-| Model | Coherence | Speed |
-|---|---|---|
-| LDA | 0.54 | 2.1s |
-| NMF | 0.63 | 1.8s |
-| BERTopic | 0.71 | 12.4s |
-
----
-
-## 📚 Datasets
-
-### Benchmark Datasets
-
-| Dataset | Size | Task | Download |
-|---|---|---|---|
-| Amazon Reviews | 233M | Sentiment | [AWS](https://s3.amazonaws.com/amazon-reviews-pds/tsv/) |
-| Yelp Open Dataset | 8M reviews | Sentiment + Aspect | [Yelp](https://www.yelp.com/dataset) |
-| GoEmotions | 58K comments | 28 Emotions | [HuggingFace](https://huggingface.co/datasets/go_emotions) |
-| Twitter Sentiment | 1.6M tweets | Sentiment | [Kaggle](https://www.kaggle.com/datasets/kazanova/sentiment140) |
-| IMDB Reviews | 50K reviews | Sentiment | [HuggingFace](https://huggingface.co/datasets/imdb) |
-| Customer Churn | 7K records | Churn | [Kaggle](https://www.kaggle.com/datasets/blastchar/telco-customer-churn) |
-
-```bash
-# Download and prepare datasets
-python scripts/data/download_datasets.py --dataset all
-python scripts/data/prepare_datasets.py --dataset yelp
-```
-
----
-
-## 🚀 Deployment
-
-### Docker Compose
-```bash
-docker-compose up -d
-```
-
-### Manual Deployment
-```bash
-# API
-gunicorn backend.main:app -k uvicorn.workers.UvicornWorker -w 4 --bind 0.0.0.0:8000
-
-# Dashboard
-streamlit run dashboard/app.py --server.port 8501 --server.address 0.0.0.0
-
-# MLflow
-mlflow server --host 0.0.0.0 --port 5000
-```
-
-### Cloud Deployment Guides
-- [AWS EC2/ECS](docs/deployment/aws.md)
-- [GCP Cloud Run](docs/deployment/gcp.md)
-- [Azure Container Apps](docs/deployment/azure.md)
-- [Railway](docs/deployment/railway.md)
-- [Render](docs/deployment/render.md)
-
----
-
-## 🗺️ Roadmap
-
-- [x] Multi-model sentiment ensemble
-- [x] 8-emotion Plutchik detection
-- [x] Intent + urgency classification
-- [x] Aspect-based sentiment (8 aspects)
-- [x] Sarcasm detection
-- [x] Churn prediction (XGB + LGBM + RF)
-- [x] BERTopic + LDA + NMF topic modeling
-- [x] RAG system with ChromaDB
-- [x] 5-agent AI pipeline
-- [x] GenAI business reports
-- [x] Streamlit 10-page dashboard
-- [x] FastAPI with full Swagger
-- [x] Docker deployment
-- [ ] Real-time streaming analysis (Kafka) — Q1 2025
-- [ ] Multi-language support (15 languages) — Q1 2025
-- [ ] Fine-tuning pipeline on custom data — Q2 2025
-- [ ] Automated review collection agents — Q2 2025
-- [ ] Competitor benchmarking module — Q3 2025
-- [ ] Slack/Teams alert integration — Q3 2025
-
----
-
-## 🤝 Contributing
-
-See [CONTRIBUTING.md](CONTRIBUTING.md).
-
-```bash
-# Run tests
-pytest tests/ -v --cov=backend --cov=ml
-
-# Lint
-ruff check . && black --check .
-
-# Security
-bandit -r backend/ ml/
-```
-
----
-
-## 📖 Citation
-
-```bibtex
-@software{sentiment_engine_2024,
-  title   = {Customer Sentiment Analysis \& Business Insight Engine},
-  author  = {Your Name},
-  year    = {2024},
-  url     = {https://github.com/your-org/SentimentEngine},
-  license = {MIT}
+```json
+{
+  "label": "neutral",
+  "probs": {"negative": 0.344, "neutral": 0.445, "positive": 0.212},
+  "aspects": [
+    {"aspect": "color", "clause": "Love the color", "score": 0.928, "polarity": "positive"},
+    {"aspect": "fit", "clause": "it runs two sizes small and the fabric is see-through.", "score": -0.423, "polarity": "negative"},
+    {"aspect": "fabric", "clause": "it runs two sizes small and the fabric is see-through.", "score": -0.423, "polarity": "negative"}
+  ]
 }
 ```
 
----
+Fit and fabric share one clause there because the sentence has no contrast word between them; see the limitations below.
 
-## 📄 License
+A CSV of reviews, grouped by any column, with a check for stars that disagree with the text:
 
-MIT License — see [LICENSE](LICENSE). Chosen for maximum adoption across commercial, research, and open-source contexts.
+```powershell
+python -m csa report my_reviews.csv --text-col text --group-col department --rating-col rating -o report.md
+```
 
----
+The API:
 
-<div align="center">
+```powershell
+uvicorn api.main:app --port 8000
+# docs at http://localhost:8000/docs
+Invoke-RestMethod -Uri http://localhost:8000/predict -Method Post -ContentType "application/json" `
+  -Body '{"texts": ["Runs small, but the fabric is lovely."]}'
+```
 
-**Built with ❤️ for data scientists, ML engineers, and business analysts**
+Endpoints: `GET /health`, `POST /predict` (sentiment and aspects for up to 2,000 texts), `POST /report` (the same summary as the CLI, as JSON or markdown).
 
-*If this helped you, please ⭐ star and share!*
+The app: `streamlit run dashboard/app.py`. Paste a review or upload a CSV.
 
-</div>
+Docker (API only, with the committed model): `docker build -t csa .` then `docker run -p 8000:8000 csa`.
+
+## Reproducing the results
+
+```powershell
+python scripts/run_all.py
+```
+
+This downloads the five public datasets (each pinned to a commit and checked against a sha256 in `data/checksums.txt`), rebuilds the split, runs every experiment, redraws the figures and retrains the shipped model. About 20 minutes on a 2-core laptop, about 8 with `--no-gru`. Each step can also be run on its own:
+
+| script | what it produces |
+|---|---|
+| `scripts/fetch_data.py` | `data/raw/` |
+| `scripts/prepare_data.py` | split file, `reports/dataset_stats.json` |
+| `scripts/run_sentiment.py` | model comparison, leakage check, learning curve |
+| `scripts/run_cross_domain.py` | Amazon / Yelp / IMDB transfer |
+| `scripts/run_absa.py` | SemEval-16, MAMS, hotel transfer |
+| `scripts/run_insights.py` | driver analysis, watchlists, star/text audit |
+| `scripts/make_figures.py` | everything in `reports/figures/` |
+
+Tests: `python -m pytest`.
+
+## Choices worth explaining
+
+- Split by product, not by review. A product's reviewers repeat the same complaint, and a new product is the realistic deployment case. (It turned out not to inflate scores here, which RESULTS.md reports as well.)
+- Bootstrap intervals resample whole products. Resampling single reviews gives intervals that are too narrow when reviews of the same item are correlated; a test in `tests/test_core.py` checks this.
+- All aspect scores used in the business analysis are cross-fitted, so no review is scored by a model that saw its product during training.
+- Product watchlists use empirical-Bayes shrinkage. Otherwise products with three reviews top every list.
+- The shipped model is the simplest of the tied models. Speed and calibration decided it, not 0.007 of macro-F1.
+
+## Limitations
+
+Sentiment labels come from star ratings, and 3 stars are treated as neutral even when the text is not. Clothing aspects come from hand-written keyword lists and are only checked indirectly; aspect polarity is checked against human labels on restaurants and hotels only. Clauses are split on contrast words, so "the color is great and the fit is awful" stays one clause. The driver analysis shows association, not cause. More in [RESULTS.md](reports/RESULTS.md#limitations).
+
+## Data
+
+| dataset | source | license |
+|---|---|---|
+| Women's E-Commerce Clothing Reviews | Kaggle, Nick Brooks (2018) | CC0 |
+| Sentiment labelled sentences | Kotzias et al., KDD 2015 | research use, cite the paper |
+| SemEval-2015 Task 12 and SemEval-2016 Task 5 | Pontiki et al. | research use, see the task pages |
+| MAMS | Jiang et al., EMNLP 2019 | see the MAMS repository |
+
+None of the data is stored in this repository; `scripts/fetch_data.py` downloads it from public mirrors.
+
+## Citation
+
+```bibtex
+@misc{ghosh2026reviewinsight,
+  author = {Ghosh, Aranya},
+  title  = {Customer Sentiment Analysis and Business Insight Engine},
+  year   = {2026},
+  url    = {https://github.com/Aranya2801/Customer-Sentiment-Analysis-and-Business-Insight-Engine}
+}
+```
+
+## License
+
+MIT, see [LICENSE](LICENSE).
