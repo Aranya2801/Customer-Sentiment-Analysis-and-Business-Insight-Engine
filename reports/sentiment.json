@@ -1,0 +1,604 @@
+{
+  "test_size": 3830,
+  "best_single": "nbsvm",
+  "models": {
+    "vader_rule": {
+      "macro_f1": [
+        0.41947912056607706,
+        0.40084297538872976,
+        0.4391766968891683
+      ],
+      "accuracy": [
+        0.7825065274151436,
+        0.7619750405770848,
+        0.8001318783227834
+      ],
+      "per_class_f1": {
+        "negative": 0.3385093167701863,
+        "neutral": 0.03571428571428571,
+        "positive": 0.8842137592137592
+      },
+      "ece": 0.2174934725848564,
+      "neg_auroc": [
+        0.6107056010595279,
+        0.5901226977136182,
+        0.6328783596454446
+      ],
+      "neg_ap": [
+        0.21521628275668056,
+        0.18551539028646674,
+        0.25190922629205276
+      ],
+      "fit_seconds": 0.009820222854614258,
+      "ms_per_1k": 165.68984799994269,
+      "tuning": null,
+      "C": null
+    },
+    "vader_lr": {
+      "macro_f1": [
+        0.5306693170709861,
+        0.5139008182253678,
+        0.5463081093714325
+      ],
+      "accuracy": [
+        0.691644908616188,
+        0.6753968994610242,
+        0.7063381385259401
+      ],
+      "per_class_f1": {
+        "negative": 0.48642779587404994,
+        "neutral": 0.27153284671532846,
+        "positive": 0.8340473086235798
+      },
+      "ece": 0.13214090782291008,
+      "neg_auroc": [
+        0.8684451211237944,
+        0.8486542302152996,
+        0.8870562611917925
+      ],
+      "neg_ap": [
+        0.4745358964346514,
+        0.4278836498520448,
+        0.5299044542060581
+      ],
+      "fit_seconds": 3.1210479736328125,
+      "ms_per_1k": 158.43334799990316,
+      "tuning": null,
+      "C": null
+    },
+    "tfidf_lr": {
+      "macro_f1": [
+        0.6624256039625459,
+        0.6434841737920437,
+        0.6808781459326656
+      ],
+      "accuracy": [
+        0.8305483028720627,
+        0.8187118372886787,
+        0.8421058804647085
+      ],
+      "per_class_f1": {
+        "negative": 0.6057906458797327,
+        "neutral": 0.44861660079051385,
+        "positive": 0.9328695652173913
+      },
+      "ece": 0.020979829086947427,
+      "neg_auroc": [
+        0.9411967454256295,
+        0.9321578360300716,
+        0.948788064337664
+      ],
+      "neg_ap": [
+        0.662493521871493,
+        0.6189035745675242,
+        0.709632379720686
+      ],
+      "fit_seconds": 19.74875235557556,
+      "ms_per_1k": 56.06453200005035,
+      "tuning": {
+        "0.25": 0.6512247615450198,
+        "1.0": 0.6657072559402287,
+        "4.0": 0.6667550001916949,
+        "16.0": 0.6575800137536715
+      },
+      "C": 4.0
+    },
+    "nbsvm": {
+      "macro_f1": [
+        0.6685072565298832,
+        0.647980235778096,
+        0.689021548573943
+      ],
+      "accuracy": [
+        0.8436031331592689,
+        0.831442555128865,
+        0.8545769689666726
+      ],
+      "per_class_f1": {
+        "negative": 0.6175438596491228,
+        "neutral": 0.45,
+        "positive": 0.9379779099405268
+      },
+      "ece": 0.07067214334951386,
+      "neg_auroc": [
+        0.9410895442184624,
+        0.9333602725122598,
+        0.9479450480311303
+      ],
+      "neg_ap": [
+        0.656967203091239,
+        0.6148606632569514,
+        0.7012486348348114
+      ],
+      "fit_seconds": 10.805362462997437,
+      "ms_per_1k": 61.20580699996481,
+      "tuning": {
+        "0.25": 0.6533671926603807,
+        "1.0": 0.646595593169777,
+        "4.0": 0.623210445570478,
+        "16.0": 0.6172945964459846
+      },
+      "C": 0.25
+    },
+    "vectors_lr": {
+      "macro_f1": [
+        0.5358494026357709,
+        0.5196228169298853,
+        0.55360348175259
+      ],
+      "accuracy": [
+        0.6845953002610966,
+        0.6656679137249881,
+        0.7016099567465556
+      ],
+      "per_class_f1": {
+        "negative": 0.4494180841539839,
+        "neutral": 0.33484848484848484,
+        "positive": 0.823281638904844
+      },
+      "ece": 0.04108509510055223,
+      "neg_auroc": [
+        0.8627179984041947,
+        0.8431121771070601,
+        0.8816321303130887
+      ],
+      "neg_ap": [
+        0.43745954947142723,
+        0.38148112595101424,
+        0.5069496180300959
+      ],
+      "fit_seconds": 12.995826005935669,
+      "ms_per_1k": 165.22978299997249,
+      "tuning": {
+        "0.25": 0.5304068620703374,
+        "1.0": 0.5275001111360625,
+        "4.0": 0.529040344043882,
+        "16.0": 0.5286821442329893
+      },
+      "C": 0.25
+    },
+    "bigru_att": {
+      "macro_f1": [
+        0.6555680874083644,
+        0.6342450834957561,
+        0.6779788612350469
+      ],
+      "accuracy": [
+        0.8010443864229765,
+        0.783515911741594,
+        0.8161707700640477
+      ],
+      "per_class_f1": {
+        "negative": 0.6294307196562836,
+        "neutral": 0.4239934264585045,
+        "positive": 0.9132801161103048
+      },
+      "ece": 0.06646496123651302,
+      "neg_auroc": [
+        0.9439697285502596,
+        0.9331995252552431,
+        0.9530718236238717
+      ],
+      "neg_ap": [
+        0.6635992357935206,
+        0.6105678889464934,
+        0.7139885400953976
+      ],
+      "fit_seconds": 195.56978297233582,
+      "ms_per_1k": 383.0867770000168,
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.7684337025382545,
+          "secs": 105.00378727912903,
+          "val_macro_f1": 0.6650065047490511
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.575970030383754,
+          "secs": 39.64173460006714,
+          "val_macro_f1": 0.6572003276301261
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.4505463410496809,
+          "secs": 36.679279088974,
+          "val_macro_f1": 0.6577623903615187
+        }
+      ],
+      "vocab": 7764,
+      "vector_coverage": 0.9636785162287481,
+      "attention_examples": [
+        {
+          "text": "Cuter for fall than spring. Cute pants, not for me. a petite size may have changed my mind. more like ankle pants on my 5'2\" frame and a bit large all over. that said, the fabric is stretchy and they would be super comfortable. love the snaps on the waistband, classy casual.",
+          "top": [
+            [
+              "casual",
+              0.08318709582090378
+            ],
+            [
+              "love",
+              0.08074729889631271
+            ],
+            [
+              "classy",
+              0.07645869255065918
+            ],
+            [
+              "comfortable",
+              0.07041025161743164
+            ],
+            [
+              "spring",
+              0.04926237463951111
+            ],
+            [
+              "cute",
+              0.04214833676815033
+            ]
+          ]
+        },
+        {
+          "text": "So sad not mine. Love everything about this beautiful coat except the way it fits on me.  it is just perfect in the shoulders but once it flares out at the bottom, i look like a clown costume.  if i size down it will not fit in my shoulders.  perhaps a tailor can install buckles that match the neckline buckle to the sides of the coat to fold in the flare.  on another note the buckle at the neckline feels very hard and fake, not sure if it's real leather.",
+          "top": [
+            [
+              "very",
+              0.041104670614004135
+            ],
+            [
+              "love",
+              0.033690229058265686
+            ],
+            [
+              "so",
+              0.027135012671351433
+            ],
+            [
+              "leather",
+              0.02656657248735428
+            ],
+            [
+              "feels",
+              0.024979641661047935
+            ],
+            [
+              "fake",
+              0.023669803515076637
+            ]
+          ]
+        },
+        {
+          "text": "Lovely statement. I ordered this dress and wow , this is one really pretty dress, my only drawback is that the dress is not fully lined. for this price i was expecting a full lined dress. the flower detail and beading is amazing, but this one is going back hopefully it will be on sale soon, i might reconsider",
+          "top": [
+            [
+              "amazing",
+              0.05067840963602066
+            ],
+            [
+              "this",
+              0.04060523957014084
+            ],
+            [
+              "statement",
+              0.03938012570142746
+            ],
+            [
+              "wow",
+              0.033753953874111176
+            ],
+            [
+              "i",
+              0.03198360651731491
+            ],
+            [
+              "this",
+              0.02840954251587391
+            ]
+          ]
+        },
+        {
+          "text": "Great style!. I love any bow tie tops but most have the bow too high up which looks dowdy. i love the layered look and the contrasting colors. i am 100 lbs, 5'3\" and got the regular xs. i wanted the petite xs but it was sold out unfortunately. the regular was a little too big but it still works! looks great with jeans or dress pants....even a skirt! very versatile and classy and creative styling.",
+          "top": [
+            [
+              "classy",
+              0.05318520963191986
+            ],
+            [
+              "versatile",
+              0.049973297864198685
+            ],
+            [
+              "!",
+              0.04954811558127403
+            ],
+            [
+              "styling",
+              0.04276510700583458
+            ],
+            [
+              "!",
+              0.03743867203593254
+            ],
+            [
+              "great",
+              0.0372113361954689
+            ]
+          ]
+        },
+        {
+          "text": "Pretty, but very small.. This top is really pretty, however i found it to be super small. i know meadow rue tends to run small, but this small was like an extra small. i'm not large chested either . if you are super straight/thin with a long torso this is the top for you.",
+          "top": [
+            [
+              "very",
+              0.041609812527894974
+            ],
+            [
+              "pretty",
+              0.039073966443538666
+            ],
+            [
+              "this",
+              0.03204488754272461
+            ],
+            [
+              "super",
+              0.03169265761971474
+            ],
+            [
+              "this",
+              0.028568770736455917
+            ],
+            [
+              "super",
+              0.028100544586777687
+            ]
+          ]
+        },
+        {
+          "text": "Beautiful flowy dress. I purchased this dress in \"yellow\" in a size 8 and 10 since i'm between sizes, and the 8 fits like a dream. i love this dress. it's a nice length, hitting just below my knees, and i can pull off strappy sandals as well as wedge heels and it all looks great. i also like that the top is situated so that i can wear a regular bra with it. i was concerned that the pleats would look tacky in person, but they give the dress a nice amount of movement and swing. highly recommend!",
+          "top": [
+            [
+              "!",
+              0.08075934648513794
+            ],
+            [
+              "highly",
+              0.0671885535120964
+            ],
+            [
+              "recommend",
+              0.050271254032850266
+            ],
+            [
+              "love",
+              0.034459203481674194
+            ],
+            [
+              "heels",
+              0.03343512862920761
+            ],
+            [
+              "great",
+              0.027498073875904083
+            ]
+          ]
+        },
+        {
+          "text": "A staple in my wardrobe now. I paid full price for this cardigan and have not regretted purchase for one minute, having worn it almost every day this summer.  it is the perfect weight for cool summer evenings, seaside strolls, chilly restaurants, or  for a sunblock layer when you have to be outside.",
+          "top": [
+            [
+              "evenings",
+              0.05649866536259651
+            ],
+            [
+              "wardrobe",
+              0.046574849635362625
+            ],
+            [
+              "chilly",
+              0.04232567548751831
+            ],
+            [
+              "staple",
+              0.03631381317973137
+            ],
+            [
+              "restaurants",
+              0.03246938809752464
+            ],
+            [
+              "summer",
+              0.03020206280052662
+            ]
+          ]
+        },
+        {
+          "text": "This top is perfect. i absolutely love this sweater. it is super cute to wear with shirts for the summer and it will look just as cute with jeans for the fall/winter. the color is very subtle and not too pink. it is super soft and i would 100% recommend this to someone!",
+          "top": [
+            [
+              "love",
+              0.07172679156064987
+            ],
+            [
+              "perfect",
+              0.04453672096133232
+            ],
+            [
+              "this",
+              0.04301135614514351
+            ],
+            [
+              "subtle",
+              0.04242014139890671
+            ],
+            [
+              "super",
+              0.03942062705755234
+            ],
+            [
+              "absolutely",
+              0.03782401233911514
+            ]
+          ]
+        }
+      ]
+    },
+    "avg_ensemble": {
+      "macro_f1": [
+        0.670847927208064,
+        0.6500358452628148,
+        0.6915063696356111
+      ],
+      "accuracy": [
+        0.8407310704960835,
+        0.8276780470066714,
+        0.8528436855563805
+      ],
+      "per_class_f1": {
+        "negative": 0.6210045662100456,
+        "neutral": 0.453416149068323,
+        "positive": 0.9381230663458233
+      },
+      "ece": 0.032761893603386064,
+      "neg_auroc": [
+        0.9517255323421971,
+        0.9440535814906328,
+        0.9580859400163486
+      ],
+      "neg_ap": [
+        0.6954608283411103,
+        0.6496669060499262,
+        0.7413873472643713
+      ],
+      "members": [
+        "nbsvm",
+        "tfidf_lr",
+        "bigru_att"
+      ]
+    }
+  },
+  "vs_best": {
+    "vader_rule": {
+      "diff": -0.24902813596380613,
+      "lo": -0.273735420355954,
+      "hi": -0.22496271792206587,
+      "p_b_ge_a": 1.0
+    },
+    "vader_lr": {
+      "diff": -0.1378379394588971,
+      "lo": -0.16097190150645538,
+      "hi": -0.11611997086656681,
+      "p_b_ge_a": 1.0
+    },
+    "tfidf_lr": {
+      "diff": -0.006081652567337281,
+      "lo": -0.02301785530973893,
+      "hi": 0.008595599121006676,
+      "p_b_ge_a": 0.805
+    },
+    "vectors_lr": {
+      "diff": -0.13265785389411233,
+      "lo": -0.1525975705531136,
+      "hi": -0.11353383840300363,
+      "p_b_ge_a": 1.0
+    },
+    "bigru_att": {
+      "diff": -0.012939169121518823,
+      "lo": -0.03362303113176057,
+      "hi": 0.005735945114541732,
+      "p_b_ge_a": 0.91
+    },
+    "avg_ensemble": {
+      "diff": 0.0023406706781807785,
+      "lo": -0.007660794060669157,
+      "hi": 0.012037108936671283,
+      "p_b_ge_a": 0.305
+    }
+  },
+  "leakage": {
+    "tfidf_lr": {
+      "random_macro_f1": [
+        0.658194526507685,
+        0.6389738951370615,
+        0.6766700206647195
+      ],
+      "product_macro_f1": [
+        0.6624256039625459,
+        0.6434841737920437,
+        0.6808781459326656
+      ],
+      "test_reviews_whose_product_is_in_train": 0.9732514799386099
+    },
+    "nbsvm": {
+      "random_macro_f1": [
+        0.6460901201783328,
+        0.6284339317132785,
+        0.666227457916567
+      ],
+      "product_macro_f1": [
+        0.6685072565298832,
+        0.647980235778096,
+        0.689021548573943
+      ],
+      "test_reviews_whose_product_is_in_train": 0.9732514799386099
+    }
+  },
+  "learning_curve": {
+    "500": {
+      "vader_lr": 0.5164858884944508,
+      "tfidf_lr": 0.5322033709466485,
+      "nbsvm": 0.5169015382575183,
+      "n_reviews": 682.0
+    },
+    "1000": {
+      "vader_lr": 0.516920414444309,
+      "tfidf_lr": 0.5794409309711472,
+      "nbsvm": 0.5805805814351418,
+      "n_reviews": 1218.0
+    },
+    "2000": {
+      "vader_lr": 0.5219295636580806,
+      "tfidf_lr": 0.6160558579326607,
+      "nbsvm": 0.6036995237468833,
+      "n_reviews": 2161.0
+    },
+    "4000": {
+      "vader_lr": 0.5288793488434401,
+      "tfidf_lr": 0.6351151197495555,
+      "nbsvm": 0.6334794898340658,
+      "n_reviews": 4157.0
+    },
+    "8000": {
+      "vader_lr": 0.5343185788264703,
+      "tfidf_lr": 0.6520980739719229,
+      "nbsvm": 0.6514924586122199,
+      "n_reviews": 8068.0
+    },
+    "17154": {
+      "vader_lr": 0.5306693170709861,
+      "tfidf_lr": 0.6624256039625459,
+      "nbsvm": 0.6685072565298832,
+      "n_reviews": 17154.0
+    }
+  }
+}
