@@ -1,0 +1,115 @@
+{
+  "clothing": {
+    "reviews": 22634,
+    "products": 1177,
+    "label_counts": {
+      "positive": 17442,
+      "neutral": 2823,
+      "negative": 2369
+    },
+    "rating_counts": {
+      "1": 821,
+      "2": 1548,
+      "3": 2823,
+      "4": 4908,
+      "5": 12534
+    },
+    "recommended_rate": 0.8188565874348326,
+    "rating_vs_recommended": {
+      "0": {
+        "1": 806,
+        "2": 1454,
+        "3": 1653,
+        "4": 164,
+        "5": 23
+      },
+      "1": {
+        "1": 15,
+        "2": 94,
+        "3": 1170,
+        "4": 4744,
+        "5": 12511
+      }
+    },
+    "splits": {
+      "train": {
+        "reviews": 17154,
+        "products": 823
+      },
+      "val": {
+        "reviews": 1650,
+        "products": 118
+      },
+      "test": {
+        "reviews": 3830,
+        "products": 236
+      }
+    },
+    "median_words": 62.0
+  },
+  "uci": {
+    "amazon": 1000,
+    "yelp": 1000,
+    "imdb": 1000
+  },
+  "semeval16_train": {
+    "sentences": 1937,
+    "sentences_without_opinion": 229,
+    "category_pairs": 2258,
+    "polarity": {
+      "positive": 1483,
+      "negative": 676,
+      "neutral": 99
+    }
+  },
+  "semeval16_test": {
+    "sentences": 642,
+    "sentences_without_opinion": 55,
+    "category_pairs": 743,
+    "polarity": {
+      "positive": 512,
+      "negative": 189,
+      "neutral": 42
+    }
+  },
+  "semeval15_hotels": {
+    "sentences": 256,
+    "sentences_without_opinion": 29,
+    "category_pairs": 323,
+    "polarity": {
+      "positive": 233,
+      "negative": 78,
+      "neutral": 12
+    }
+  },
+  "mams_train": {
+    "sentences": 3149,
+    "sentences_without_opinion": 0,
+    "category_pairs": 7090,
+    "polarity": {
+      "neutral": 3077,
+      "negative": 2084,
+      "positive": 1929
+    }
+  },
+  "mams_val": {
+    "sentences": 400,
+    "sentences_without_opinion": 0,
+    "category_pairs": 888,
+    "polarity": {
+      "neutral": 388,
+      "negative": 259,
+      "positive": 241
+    }
+  },
+  "mams_test": {
+    "sentences": 400,
+    "sentences_without_opinion": 0,
+    "category_pairs": 901,
+    "polarity": {
+      "neutral": 393,
+      "negative": 263,
+      "positive": 245
+    }
+  }
+}
