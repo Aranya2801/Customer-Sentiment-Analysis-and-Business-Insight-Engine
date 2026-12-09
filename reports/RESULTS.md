@@ -125,7 +125,7 @@ MAMS is the cleaner test, because every sentence has at least two aspects with d
 
 The clause model clears the aspect-blind ceiling by 14 points. Transformer models reported on MAMS are well above this, so 0.685 is not state of the art. It does show that a linear model with an explicit "which clause is about this aspect" step goes most of the way, at linear-model cost.
 
-End to end (detect, then classify, then score correct (category, polarity) pairs): 0.565 F1 on SemEval-16 and 0.611 on MAMS. These are the numbers that matter for a dashboard, and they are lower than either step alone.
+End to end (detect, then classify, then score correct (category, polarity) pairs): 0.569 F1 on SemEval-16 and 0.611 on MAMS. These are the numbers that matter for a dashboard, and they are lower than either step alone.
 
 ### Restaurants to hotels
 

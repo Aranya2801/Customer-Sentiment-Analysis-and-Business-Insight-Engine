@@ -84,7 +84,8 @@ def end_to_end(detector, polarity, te_df):
         d = {}
         for c, p in ops:
             d.setdefault(c, []).append(p)
-        gold.append({(c, max(set(ps), key=ps.count)) for c, ps in d.items()})
+        # same tie rule as explode_opinions: most frequent, then first seen
+        gold.append({(c, max(set(ps), key=lambda p: (ps.count(p), -ps.index(p)))) for c, ps in d.items()})
     return micro_f1(gold, pred)
 
 
