@@ -15,3 +15,4 @@ data/raw/
 runs/
 logs/
 reports/insights/aspect_mentions.csv.gz
+web/model.json

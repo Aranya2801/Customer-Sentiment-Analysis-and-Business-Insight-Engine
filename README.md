@@ -1,6 +1,8 @@
 # Customer Sentiment Analysis and Business Insight Engine
 
-[![tests](https://github.com/Aranya2801/Customer-Sentiment-Analysis-and-Business-Insight-Engine/actions/workflows/tests.yml/badge.svg)](https://github.com/Aranya2801/Customer-Sentiment-Analysis-and-Business-Insight-Engine/actions/workflows/tests.yml)
+[![tests](https://github.com/Aranya2801/Customer-Sentiment-Analysis-and-Business-Insight-Engine/actions/workflows/tests.yml/badge.svg)](https://github.com/Aranya2801/Customer-Sentiment-Analysis-and-Business-Insight-Engine/actions/workflows/tests.yml) [![live demo](https://img.shields.io/badge/live%20demo-open-2f7a55)](https://aranya2801.github.io/Customer-Sentiment-Analysis-and-Business-Insight-Engine/)
+
+**Live demo: [aranya2801.github.io/Customer-Sentiment-Analysis-and-Business-Insight-Engine](https://aranya2801.github.io/Customer-Sentiment-Analysis-and-Business-Insight-Engine/)**. Paste a review or upload a CSV. The shipped model runs in your browser, so nothing is sent anywhere.
 
 This project reads customer reviews and works out three things: how the customer feels overall, which parts of the product they are talking about (fit, fabric, service, price...) and how they feel about each one, and which of those complaints cost the business the most. It comes with a CLI, a FastAPI service and a small Streamlit app, but most of the work is in the experiments. I wanted every claim in this README to come from a test set, with an error bar.
 
@@ -46,6 +48,7 @@ csa/                 the library
   report.py          markdown report
 api/main.py          FastAPI service
 dashboard/app.py     Streamlit app
+web/                 the live demo page; the model runs client-side in engine.js
 scripts/             data download and one script per experiment
 reports/             RESULTS.md, JSON results, figures, insight tables
 models/              the shipped TF-IDF model (2.4 MB)
@@ -109,6 +112,8 @@ Invoke-RestMethod -Uri http://localhost:8000/predict -Method Post -ContentType "
 Endpoints: `GET /health`, `POST /predict` (sentiment and aspects for up to 2,000 texts), `POST /report` (the same summary as the CLI, as JSON or markdown).
 
 The app: `streamlit run dashboard/app.py`. Paste a review or upload a CSV.
+
+The [live demo](https://aranya2801.github.io/Customer-Sentiment-Analysis-and-Business-Insight-Engine/) does the same in the browser. `scripts/export_web_model.py` writes the TF-IDF vocabulary, idf weights and coefficients to `model.json`, and `web/engine.js` repeats the tokenizer, clause splitter and aspect lists in JavaScript. `tests/test_web_export.py` runs the JS under Node and checks it against the Python analyzer. In a wider one-off check on 316 texts the largest probability gap was 3e-6 and every label and aspect matched. The site is rebuilt by `.github/workflows/pages.yml` on each push that touches the model or the page. To run it locally: `python scripts/export_web_model.py web`, then `python -m http.server -d web` and open http://localhost:8000.
 
 Docker (API only, with the committed model): `docker build -t csa .` then `docker run -p 8000:8000 csa`.
 

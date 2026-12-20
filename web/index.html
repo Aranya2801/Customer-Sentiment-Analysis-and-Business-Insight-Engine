@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customer Review Insight: live demo</title>
+<meta name="description" content="Review sentiment, aspect sentiment and complaint drivers for customer reviews. The shipped TF-IDF model runs in your browser.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%231d1f22'/%3E%3Crect x='3' y='9' width='2' height='4' fill='%23b8432f'/%3E%3Crect x='7' y='6' width='2' height='7' fill='%238a7a4e'/%3E%3Crect x='11' y='3' width='2' height='10' fill='%232f7a55'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <p class="kicker">Customer Sentiment Analysis and Business Insight Engine</p>
+    <h1>What are your customers complaining about?</h1>
+    <p class="lede">Paste a review or drop in a CSV. The page tells you how the customer feels overall, which parts of the product they mention (fit, fabric, quality, price...) and how they feel about each. The model is the same TF-IDF + logistic regression the API ships, exported to JSON and run here in your browser. Nothing you type leaves this page.</p>
+    <nav class="links">
+      <a href="https://github.com/Aranya2801/Customer-Sentiment-Analysis-and-Business-Insight-Engine">Code on GitHub</a>
+      <a href="https://github.com/Aranya2801/Customer-Sentiment-Analysis-and-Business-Insight-Engine/blob/main/reports/RESULTS.md">Full results</a>
+      <a href="#findings">What 22,634 reviews showed</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p id="status" class="status">Loading model (about 1 MB)...</p>
+
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-tab="one">One review</button>
+    <button role="tab" aria-selected="false" data-tab="many">A CSV of reviews</button>
+  </div>
+
+  <section id="tab-one" class="panel">
+    <label for="review" class="lbl">Review text</label>
+    <textarea id="review" rows="4" spellcheck="false">Gorgeous color, but it runs a full size small and the zipper broke after one wear.</textarea>
+    <div class="examples">
+      <span>Try:</span>
+      <button class="chip" data-ex="I really wanted to love this top. The print is pretty; however, the material is thin and see-through.">mixed</button>
+      <button class="chip" data-ex="Fits true to size and the length hits right at the knee. So soft and comfy, I bought it in two colors!">happy</button>
+      <button class="chip" data-ex="Paid $98 for this and it pilled after two washes. Not worth the money.">angry</button>
+      <button class="chip" data-ex="It's fine. Nothing special, a bit boxy on me but the color is nice.">lukewarm</button>
+    </div>
+
+    <div id="one-out" class="out" hidden>
+      <div class="verdict">
+        <div>
+          <p class="lbl">Overall</p>
+          <p id="label" class="label"></p>
+        </div>
+        <div id="probs" class="probs"></div>
+      </div>
+
+      <p class="lbl">Aspects found, clause by clause</p>
+      <p id="marked" class="marked"></p>
+      <table id="aspects" class="tbl">
+        <thead><tr><th>aspect</th><th>clause</th><th class="num">score</th><th>reads as</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p id="no-aspects" class="muted" hidden>No aspect keywords in this text.</p>
+
+      <details class="why">
+        <summary>Which words drove the overall call</summary>
+        <ul id="why"></ul>
+        <p class="muted small">Weight of each 1-2 gram toward the predicted class, against the average of the other two. Linear model, so these add up.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="tab-many" class="panel" hidden>
+    <p class="muted">One review per row. Any column names work; you pick the text column below. Everything is scored locally, so large files are fine (20,000 rows take a few seconds).</p>
+    <div class="file-row">
+      <input type="file" id="csv" accept=".csv,text/csv">
+      <button id="sample" class="ghost">Use a small sample file</button>
+    </div>
+    <div id="cols" class="cols" hidden>
+      <label>Text column <select id="col-text"></select></label>
+      <label>Group by (optional) <select id="col-group"></select></label>
+      <label>Star rating (optional) <select id="col-rating"></select></label>
+      <button id="run">Analyse</button>
+    </div>
+    <div id="many-out" class="out" hidden></div>
+  </section>
+
+  <section id="findings" class="findings">
+    <h2>What the clothing reviews showed</h2>
+    <p>These numbers come from the experiments in the repo, not from this page. The driver model is a logistic regression of "would not recommend" on negative aspect mentions, department and review length. Aspect scores are out-of-fold, and intervals come from resampling whole products.</p>
+    <div id="drivers" class="drivers"></div>
+    <p class="muted small">Bar and "effect": average marginal effect of a negative mention on P(not recommend), in percentage points, with its 95% interval. "In reviews": share of reviews with that complaint.</p>
+
+    <div class="facts">
+      <div><p class="big">0.662</p><p>macro-F1 for the shipped model on products it never saw, tied with NB-SVM and a BiGRU</p></div>
+      <div><p class="big">0.021</p><p>expected calibration error, the lowest of the trained models, so P(negative) can carry an alert threshold</p></div>
+      <div><p class="big">28%</p><p>of 1-2 star reviews whose text reads positive still recommend the product, against 4.6% for low-star reviews overall</p></div>
+    </div>
+
+    <figure>
+      <img src="figures/absa_mixed.png" alt="Aspect polarity accuracy on sentences that mix positive and negative aspects" loading="lazy">
+      <figcaption>Splitting at contrast words and scoring the clause that holds the aspect lifts accuracy on mixed sentences from 0.44 to 0.62 on SemEval-16 and from 0.47 to 0.69 on MAMS.</figcaption>
+    </figure>
+
+    <h3>Before you trust a score</h3>
+    <p>The model learned from women's clothing reviews. On Amazon, Yelp and IMDB sentences it loses to plain VADER by 7 to 13 points, so for restaurants or electronics read the scores as rough. Neutral is the weakest class for every model I tried (best F1 0.45): a 3-star clothing review often reads like a 5-star one until the last sentence.</p>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p>Aranya Ghosh · MIT licence · <a href="https://github.com/Aranya2801/Customer-Sentiment-Analysis-and-Business-Insight-Engine">source</a></p>
+</footer>
+
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
